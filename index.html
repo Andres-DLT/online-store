@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Store · Tienda demo</title>
+  <meta name="description" content="Tienda en línea de demostración: catálogo, búsqueda, filtros y carrito. No se cobra nada.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner">Tienda de demostración: no se cobra nada ni se envía ningún pedido.</div>
+
+  <header class="topbar">
+    <a class="brand" href="#">🛍️ Online Store</a>
+    <input id="search" type="search" placeholder="Buscar productos…" aria-label="Buscar productos">
+    <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
+      🛒 <span id="cartCount" class="badge">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <div id="categories" class="chips" role="tablist"></div>
+      <label class="sort">Ordenar
+        <select id="sort">
+          <option value="featured">Destacados</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="rating">Mejor calificados</option>
+        </select>
+      </label>
+    </section>
+    <p id="resultCount" class="muted"></p>
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <aside id="cart" class="drawer" aria-label="Carrito" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Tu carrito</h2>
+      <button class="icon-btn" data-close aria-label="Cerrar">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <div class="row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="row"><span>Envío</span><span id="shipping">$0.00</span></div>
+      <div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+      <p id="freeShipNote" class="muted small"></p>
+      <button id="checkoutBtn" class="primary wide">Ir a pagar</button>
+    </div>
+  </aside>
+
+  <dialog id="checkout" class="modal">
+    <form id="checkoutForm" method="dialog">
+      <h2>Datos de envío</h2>
+      <p class="muted small">Es una demo: los datos no se guardan ni se envían a ningún lado.</p>
+      <label>Nombre<input name="name" required autocomplete="off"></label>
+      <label>Correo<input name="email" type="email" required autocomplete="off"></label>
+      <label>Dirección<input name="address" required autocomplete="off"></label>
+      <div class="row gap">
+        <button type="button" class="ghost" data-cancel>Cancelar</button>
+        <button type="submit" class="primary">Confirmar pedido</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="done" class="modal">
+    <h2>¡Pedido de prueba listo! 🎉</h2>
+    <p id="doneText"></p>
+    <button class="primary wide" data-close-done>Seguir comprando</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer class="footer">
+    Hecho por Andres De La Torre F. · <a href="https://github.com/Andres-DLT/online-store">Código en GitHub</a> · Licencia MIT
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
