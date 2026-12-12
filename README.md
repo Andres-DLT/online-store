@@ -2,7 +2,7 @@
 
 Tienda en línea de demostración hecha con HTML, CSS y JavaScript, sin frameworks ni dependencias.
 
-**Demo:** https://andres-dlt.github.io/online-store/
+**Demo:** https://online-store-nine-topaz.vercel.app
 
 ## Qué incluye
 
