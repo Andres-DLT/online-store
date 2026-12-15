@@ -1,0 +1,17 @@
+{
+  "name": "online-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tienda en línea de demostración en HTML, CSS y JavaScript sin frameworks",
+  "author": "Andres De La Torre F.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

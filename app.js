@@ -2,6 +2,7 @@
   const FREE_SHIPPING = 999;
   const SHIPPING_COST = 99;
   const STORAGE_KEY = "online-store-cart";
+  const MAX_QTY = 99;
 
   const $ = (sel) => document.querySelector(sel);
   const money = (n) => n.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
@@ -16,21 +17,29 @@
   function loadCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      return Array.isArray(saved) ? saved.filter((i) => PRODUCTS.some((p) => p.id === i.id)) : [];
+      if (!Array.isArray(saved)) return [];
+      // Solo productos existentes y cantidades enteras válidas (localStorage puede venir alterado).
+      return saved
+        .filter((i) => PRODUCTS.some((p) => p.id === i.id) && Number.isInteger(i.qty) && i.qty > 0)
+        .map((i) => ({ id: i.id, qty: Math.min(i.qty, MAX_QTY) }));
     } catch {
       return [];
     }
   }
 
   function saveCart() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+    } catch {
+      /* almacenamiento lleno o bloqueado: el carrito sigue en memoria */
+    }
   }
 
   // ---------- Catálogo ----------
   function renderCategories() {
     const cats = ["Todos", ...new Set(PRODUCTS.map((p) => p.category))];
     $("#categories").innerHTML = cats
-      .map((c) => `<button class="chip${c === state.category ? " active" : ""}" data-cat="${c}">${c}</button>`)
+      .map((c) => `<button class="chip${c === state.category ? " active" : ""}" data-cat="${c}" aria-pressed="${c === state.category}">${c}</button>`)
       .join("");
   }
 
@@ -84,7 +93,7 @@
   // ---------- Carrito ----------
   function addToCart(id) {
     const item = state.cart.find((i) => i.id === id);
-    if (item) item.qty += 1;
+    if (item) item.qty = Math.min(item.qty + 1, MAX_QTY);
     else state.cart.push({ id, qty: 1 });
     saveCart();
     renderCart();
@@ -94,7 +103,7 @@
   function changeQty(id, delta) {
     const item = state.cart.find((i) => i.id === id);
     if (!item) return;
-    item.qty += delta;
+    item.qty = Math.min(item.qty + delta, MAX_QTY);
     if (item.qty <= 0) state.cart = state.cart.filter((i) => i.id !== id);
     saveCart();
     renderCart();
@@ -145,9 +154,16 @@
   }
 
   function openCart(open) {
-    $("#cart").classList.toggle("open", open);
-    $("#cart").setAttribute("aria-hidden", String(!open));
+    const cart = $("#cart");
+    if (cart.classList.contains("open") === open) return;
+    cart.classList.toggle("open", open);
+    cart.setAttribute("aria-hidden", String(!open));
+    // Cerrado, el carrito queda fuera del orden de tabulación y de los lectores de pantalla.
+    cart.inert = !open;
+    $("#cartBtn").setAttribute("aria-expanded", String(open));
     $("#overlay").hidden = !open;
+    if (open) cart.querySelector("[data-close]").focus();
+    else $("#cartBtn").focus();
   }
 
   // ---------- Pago simulado ----------
@@ -177,7 +193,12 @@
   document.addEventListener("click", (e) => {
     const t = e.target.closest("button, #overlay");
     if (!t) return;
-    if (t.dataset.cat) { state.category = t.dataset.cat; renderCategories(); renderGrid(); }
+    if (t.dataset.cat) {
+      state.category = t.dataset.cat;
+      renderCategories();
+      renderGrid();
+      $(`#categories [data-cat="${CSS.escape(state.category)}"]`).focus();
+    }
     else if (t.dataset.add) addToCart(Number(t.dataset.add));
     else if (t.dataset.inc) changeQty(Number(t.dataset.inc), 1);
     else if (t.dataset.dec) changeQty(Number(t.dataset.dec), -1);
@@ -195,7 +216,9 @@
     $("#checkout").close();
     finishOrder(e.target);
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") openCart(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("#cart").classList.contains("open")) openCart(false);
+  });
 
   renderCategories();
   renderGrid();

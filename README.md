@@ -21,13 +21,24 @@ python3 -m http.server 8000
 
 y entra a http://localhost:8000.
 
+## Pruebas
+
+```bash
+npm install
+npm test
+```
+
+Cargan la página en un DOM simulado (jsdom) y comprueban la búsqueda, los filtros, el orden, el carrito (envío, persistencia, datos guardados inválidos), el pago de prueba y la accesibilidad del carrito y los filtros. El CI las ejecuta en cada push.
+
 ## Estructura
 
 - `index.html`: la página.
 - `styles.css`: estilos.
 - `products.js`: catálogo de ejemplo.
 - `app.js`: búsqueda, filtros, carrito y pago simulado.
+- `vercel.json`: cabeceras de seguridad (CSP, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
+- `tests/`: pruebas con jsdom.
 
 ## Licencia
 
-MIT, por Andres De La Torre F. Ver [LICENSE](LICENSE).
+MIT © 2026 Andres De La Torre F. Consulta [LICENSE](LICENSE).
