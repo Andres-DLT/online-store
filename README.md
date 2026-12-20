@@ -4,6 +4,23 @@ Tienda en línea de demostración hecha con HTML, CSS y JavaScript, sin framewor
 
 **Demo:** https://online-store-nine-topaz.vercel.app
 
+## Prueba guiada
+
+Busca **Audífonos inalámbricos** y añade una unidad. Recarga la página y aumenta la cantidad. El umbral de envío gratuito se aplica al subtotal de productos. El navegador conserva identificadores y cantidades, valida los datos al recuperarlos y vuelve a calcular el total desde el [catálogo](products.js).
+
+```mermaid
+flowchart LR
+  A["Catálogo"] --> B["Filtros"] --> C["Carrito"] --> D["Cálculo de envío"] --> E["Pedido simulado"]
+  C <--> F[("localStorage")]
+```
+
+| Unidades | Subtotal | Envío | Total MXN |
+| ---: | ---: | ---: | ---: |
+| 1 | 899 | 99 | 998 |
+| 2 | 1,798 | 0 | 1,798 |
+
+La [lógica del carrito](app.js) vive en el cliente. Esto permite estudiar el estado y la accesibilidad sin montar una API. Un pedido simulado no reserva inventario ni autoriza un pago. Usa datos ficticios. [Ver los casos de prueba](tests/store.test.js).
+
 ## Qué incluye
 
 - Catálogo con búsqueda, filtro por categoría y orden por precio o calificación.
@@ -24,7 +41,7 @@ y entra a http://localhost:8000.
 ## Pruebas
 
 ```bash
-npm install
+npm ci
 npm test
 ```
 
