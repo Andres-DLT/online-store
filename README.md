@@ -1,8 +1,14 @@
 # Online Store
 
+[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de online-store](https://andres-dlt.github.io/?lang=es&q=online-store)
+
 Tienda en línea de demostración hecha con HTML, CSS y JavaScript, sin frameworks ni dependencias.
 
 **Demo:** https://online-store-nine-topaz.vercel.app
+
+## Guía del código
+
+El catálogo se edita en [`products.js`](products.js) y el carrito se gestiona en [`app.js`](app.js). Cambia una cantidad, recarga la página y comprueba el subtotal y el envío. El pago es simulado. Los escenarios automáticos están en [`tests/`](tests/).
 
 ## Prueba guiada
 
