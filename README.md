@@ -1,12 +1,12 @@
 # Online Store
 
-[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de online-store](https://andres-dlt.github.io/?lang=es&q=online-store)
+**[Probar la tienda](https://online-store-nine-topaz.vercel.app)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=online-store)
+
+Añade un producto, cambia la cantidad y recarga. El navegador guarda el carrito y vuelve a calcular los importes a partir de esos datos. Así puedes estudiar la persistencia sin crear una cuenta. El pedido es simulado y no genera cargos ni envíos.
 
 [Código](#guía-del-código) · [Inicio local](#correr-en-local) · [Pruebas](#pruebas) · [Estructura](#estructura)
 
 Tienda en línea de demostración hecha con HTML, CSS y JavaScript, sin dependencias de ejecución. Las pruebas usan Node.js 22 o posterior y jsdom.
-
-**Demo:** https://online-store-nine-topaz.vercel.app
 
 ## Guía del código
 
