@@ -1,6 +1,6 @@
 # Online Store
 
-**[Probar la tienda](https://online-store-nine-topaz.vercel.app)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=online-store)
+**[Probar la tienda](https://online-store-nine-topaz.vercel.app)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=online-store) · [English guide](README.en.md)
 
 Añade un producto, cambia la cantidad y recarga. El navegador guarda el carrito y vuelve a calcular los importes a partir de esos datos. Así puedes estudiar la persistencia sin crear una cuenta. El pedido es simulado y no genera cargos ni envíos.
 
