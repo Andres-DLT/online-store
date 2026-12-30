@@ -2,13 +2,19 @@
 
 [Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de online-store](https://andres-dlt.github.io/?lang=es&q=online-store)
 
-Tienda en línea de demostración hecha con HTML, CSS y JavaScript, sin frameworks ni dependencias.
+[Código](#guía-del-código) · [Inicio local](#correr-en-local) · [Pruebas](#pruebas) · [Estructura](#estructura)
+
+Tienda en línea de demostración hecha con HTML, CSS y JavaScript, sin dependencias de ejecución. Las pruebas usan Node.js 22 o posterior y jsdom.
 
 **Demo:** https://online-store-nine-topaz.vercel.app
 
 ## Guía del código
 
 El catálogo se edita en [`products.js`](products.js) y el carrito se gestiona en [`app.js`](app.js). Cambia una cantidad, recarga la página y comprueba el subtotal y el envío. El pago es simulado. Los escenarios automáticos están en [`tests/`](tests/).
+
+### Comprobación práctica
+
+Prueba la persistencia desde la misma dirección y puerto. `localhost` y `127.0.0.1` tienen almacenamiento independiente en el navegador. Si el carrito parece vacío después de recargar, compara primero la dirección que usaste en cada sesión.
 
 ## Prueba guiada
 
